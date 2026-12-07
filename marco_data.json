@@ -1,0 +1,40 @@
+{
+  "failed_attempts": [],
+  "lockout_until": 0.0,
+  "telemetry": {
+    "status": "Online",
+    "version": "v1.0 Enterprise",
+    "ping": "18 ms",
+    "uptime": "99.98%"
+  },
+  "tickets": [],
+  "suggestions": [
+    {
+      "ID": "SUG-654",
+      "User": "Marco",
+      "Category": "⚖️ RP Complaints",
+      "Suggestion": "ko",
+      "Status": "🟢 Replied",
+      "PrivateKey": "MARCO-BA2DC004",
+      "AuthorReply": "[Marco Hero]: hm"
+    },
+    {
+      "ID": "SUG-952",
+      "User": "marco",
+      "Category": "🚀 New Bot Feature",
+      "Suggestion": "add Music bot",
+      "Status": "🟢 Replied",
+      "PrivateKey": "MARCO-96CFFC0B",
+      "AuthorReply": "[Marco Hero]: soon"
+    },
+    {
+      "ID": "SUG-101",
+      "User": "Marcus_Reed",
+      "Category": "⚖️ RP Complaints",
+      "Suggestion": "Add automatic Discord voice channel clip attachment support.",
+      "Status": "🟢 Replied",
+      "PrivateKey": "MARCO-7741D2E9",
+      "AuthorReply": "[Marco Hero]: Soon add"
+    }
+  ]
+}
