@@ -12,15 +12,8 @@ import streamlit as st
 import pandas as pd
 
 BASE_DIR = Path(__file__).parent
-SS_DIR = BASE_DIR / "Marco WEB SS"
 DATA_FILE = BASE_DIR / "marco_data.json"
 NEW_ADMIN_FILE = BASE_DIR / "new admin"
-
-LOGO_PATH = SS_DIR / "logo of web.jpeg"
-BANNER_PATH = SS_DIR / "top of home page .jpeg"
-CMD_SS_1 = SS_DIR / "Marco Bot SS 1.png"
-CMD_SS_2 = SS_DIR / "marco Bot SS 2.png"
-CMD_SS_3 = SS_DIR / "Marco bot SS.png"
 
 OWNER_PASS_HASH = "868e4d034e3727d3ef64ee2e21f7b7f5a38d0dc424c1b7bb909a37059d6d33d5"
 ADMIN_IDLE_TIMEOUT = 1800
@@ -134,7 +127,7 @@ THEMES = {
 
 st.set_page_config(
     page_title="MARCO | RP Checker",
-    page_icon=str(LOGO_PATH) if LOGO_PATH.exists() else "🛡️",
+    page_icon="🛡️",
     layout="wide",
     initial_sidebar_state="collapsed"
 )
@@ -307,35 +300,51 @@ def apply_theme_css(theme_name: str) -> None:
             from {{ opacity: 0; transform: translateY(10px); }}
             to {{ opacity: 1; transform: translateY(0); }}
         }}
+        .brand-row {{
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }}
+        .brand-emblem {{
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background: {t['accent_soft']};
+            border: 1px solid {t['accent_border']};
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.45rem;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+        }}
         .brand-title {{
-            font-size: 2.05rem;
+            font-size: 1.95rem;
             font-weight: 900;
             color: {t['text']};
-            margin: 0 0 6px 0;
+            margin: 0;
             line-height: 1.15;
         }}
         .clock-bar {{
-            margin-top: 8px;
-            font-size: 0.9rem;
+            font-size: 0.86rem;
             font-weight: 700;
             color: {t['accent']};
             background: {t['accent_soft']};
             border: 1px solid {t['accent_border']};
             display: inline-block;
-            padding: 5px 12px;
+            padding: 6px 12px;
             border-radius: 10px;
         }}
-        .hero-headline {{ font-size: 2.85rem; font-weight: 900; color: {t['text']}; line-height: 1.15; margin-bottom: 12px; animation: fadeSlideUp 0.3s ease-out; }}
+        .hero-headline {{ font-size: 2.85rem; font-weight: 900; color: {t['text']}; line-height: 1.15; margin-bottom: 10px; animation: fadeSlideUp 0.3s ease-out; }}
         .hero-accent {{ color: {t['accent']}; }}
         .hero-pill {{
             background: {t['pill_bg']}; color: {t['pill_text']};
             border: 1px solid {t['pill_border']}; padding: 2px 12px; border-radius: 8px; font-weight: 800;
         }}
-        .hero-sub {{ font-size: 1.06rem; color: {t['muted']}; line-height: 1.55; margin-bottom: 18px; }}
+        .hero-sub {{ font-size: 1.06rem; color: {t['muted']}; line-height: 1.5; margin-bottom: 14px; }}
         .hero-stats {{ display: flex; flex-wrap: wrap; gap: 20px; margin-top: 14px; font-size: 0.9rem; color: {t['muted']}; }}
         .hero-stats b {{ color: {t['text']}; }}
         .telemetry-card {{
-            margin-top: 16px;
+            margin-top: 6px;
             background: {t['card_grad']};
             border: 1px solid {t['accent_border']};
             border-radius: 14px;
@@ -347,7 +356,7 @@ def apply_theme_css(theme_name: str) -> None:
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             gap: 8px;
             flex-wrap: wrap;
         }}
@@ -386,6 +395,24 @@ def apply_theme_css(theme_name: str) -> None:
             font-weight: 800;
             color: {t['text']};
         }}
+        .guard-feed {{
+            margin-top: 12px;
+            background: {t['card_bg']};
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 14px;
+            padding: 14px 16px;
+        }}
+        .guard-row {{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 7px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 0.86rem;
+            color: {t['muted']};
+        }}
+        .guard-row:last-child {{ border-bottom: none; }}
+        .guard-row b {{ color: {t['text']}; }}
         .sec-title {{ font-size: 1.5rem; font-weight: 800; color: {t['text']}; margin: 20px 0 12px 0; }}
         .docs-card {{
             background: {t['card_bg']}; border: 1px solid rgba(255, 255, 255, 0.09);
@@ -396,6 +423,21 @@ def apply_theme_css(theme_name: str) -> None:
         .docs-title {{ color: {t['text']}; font-size: 1.06rem; font-weight: 700; margin-bottom: 6px; }}
         .docs-desc {{ color: {t['muted']}; font-size: 0.92rem; line-height: 1.48; margin: 0; }}
         .docs-tag {{ display: inline-block; margin-top: 10px; font-size: 0.78rem; font-weight: 600; color: {t['pill_text']}; }}
+        .discord-embed {{
+            background: rgb(43, 45, 49);
+            border-left: 4px solid {t['accent']};
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin-top: 8px;
+            font-size: 0.85rem;
+            color: rgb(219, 222, 225);
+            line-height: 1.45;
+        }}
+        .discord-embed-title {{
+            font-weight: 800;
+            color: rgb(255, 255, 255);
+            margin-bottom: 4px;
+        }}
         .banner-box {{
             background: {t['banner_grad']};
             border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 14px; padding: 20px 24px;
@@ -406,15 +448,7 @@ def apply_theme_css(theme_name: str) -> None:
             background: {t['accent_soft']}; border: 1px solid {t['accent_border']};
             color: {t['accent']}; padding: 6px 14px; border-radius: 20px; font-size: 0.82rem; font-weight: 700;
         }}
-        .badge-v {{
-            background: {t['accent_soft']}; color: {t['accent']};
-            border: 1px solid {t['accent_border']}; padding: 4px 11px; border-radius: 20px; font-size: 0.78rem; font-weight: 600;
-        }}
-        .badge-on {{
-            background: {t['pill_bg']}; color: {t['pill_text']};
-            border: 1px solid {t['pill_border']}; padding: 4px 11px; border-radius: 20px; font-size: 0.78rem; font-weight: 600;
-        }}
-        .stButton > button, .stFormSubmitButton > button, .stLinkButton > a {{
+        .stButton > button, .stFormSubmitButton > button {{
             border-radius: 9px !important;
             font-weight: 700 !important;
             border: 1px solid {t['accent_border']} !important;
@@ -422,9 +456,26 @@ def apply_theme_css(theme_name: str) -> None:
             color: {t['text']} !important;
             transition: transform 0.15s ease;
         }}
-        .stButton > button:hover, .stFormSubmitButton > button:hover, .stLinkButton > a:hover {{
+        .stButton > button:hover, .stFormSubmitButton > button:hover {{
             transform: translateY(-1px);
             border-color: {t['accent']} !important;
+        }}
+        .stLinkButton > a {{
+            border-radius: 10px !important;
+            font-weight: 800 !important;
+            font-size: 1rem !important;
+            background: rgb(88, 101, 242) !important;
+            border: 1px solid rgb(121, 131, 245) !important;
+            color: rgb(255, 255, 255) !important;
+            box-shadow: 0 6px 20px rgba(88, 101, 242, 0.42) !important;
+            transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+        }}
+        .stLinkButton > a:hover {{
+            transform: translateY(-1px);
+            background: rgb(71, 82, 196) !important;
+            border-color: rgb(148, 156, 247) !important;
+            color: rgb(255, 255, 255) !important;
+            box-shadow: 0 8px 24px rgba(88, 101, 242, 0.58) !important;
         }}
         .stTabs [data-baseweb="tab-list"] {{
             gap: 8px; justify-content: center; background-color: {t['tab_bg']};
@@ -534,39 +585,14 @@ def render_board(items: list, body_col: str, kind: str) -> None:
 init_state()
 apply_theme_css(st.session_state.selected_theme)
 
-top_l, top_c, top_t, top_r = st.columns([4.1, 1.7, 1.7, 1.9])
+top_l, top_r = st.columns([6.8, 2.2])
 with top_l:
-    l_img, l_txt = st.columns([1.05, 4.95])
-    with l_img:
-        if LOGO_PATH.exists():
-            st.image(str(LOGO_PATH), width=92)
-    with l_txt:
-        st.markdown('<div class="brand-title"><span class="hero-pill">MARCO | RP Checker</span></div>', unsafe_allow_html=True)
-        st.markdown(f"<span class='badge-v'>{html.escape(st.session_state.telemetry['version'])}</span> &nbsp; <span class='badge-on'>● {html.escape(st.session_state.telemetry['status'])} — {html.escape(st.session_state.telemetry['uptime'])} Uptime</span>", unsafe_allow_html=True)
-        st.markdown(f"<div class='clock-bar'>🕒 {html.escape(st.session_state.selected_country)}: {html.escape(get_country_clock(st.session_state.selected_country))}</div>", unsafe_allow_html=True)
-
-with top_c:
-    chosen_country = st.selectbox(
-        "Select Country",
-        list(COUNTRY_ZONES.keys()),
-        index=list(COUNTRY_ZONES.keys()).index(st.session_state.selected_country) if st.session_state.selected_country in COUNTRY_ZONES else 0,
-        key="country_selector"
-    )
-    if chosen_country != st.session_state.selected_country:
-        st.session_state.selected_country = chosen_country
-        st.rerun()
-
-with top_t:
-    theme_keys = list(THEMES.keys())
-    chosen_theme = st.selectbox(
-        "🎨 Website Theme",
-        theme_keys,
-        index=theme_keys.index(st.session_state.selected_theme) if st.session_state.selected_theme in theme_keys else 1,
-        key="theme_selector"
-    )
-    if chosen_theme != st.session_state.selected_theme:
-        st.session_state.selected_theme = chosen_theme
-        st.rerun()
+    st.markdown("""
+    <div class="brand-row">
+        <div class="brand-emblem">🛡️</div>
+        <div class="brand-title"><span class="hero-pill">MARCO | RP Checker</span></div>
+    </div>
+    """, unsafe_allow_html=True)
 
 with top_r:
     if st.session_state.admin_logged_in:
@@ -630,11 +656,13 @@ if st.session_state.admin_logged_in and st.session_state.is_owner_login:
 
 st.divider()
 
-h_l, h_r = st.columns([1.25, 1])
+h_l, h_r = st.columns([1.15, 1.15])
 with h_l:
-    st.markdown('<div class="hero-headline"><span class="hero-pill">MARCO | RP Checker</span><br>Everything your <span class="hero-pill">RP Server</span><br>needs, <span class="hero-accent">in one bot.</span></div>', unsafe_allow_html=True)
+    st.markdown('<div class="hero-headline">Everything your <span class="hero-pill">RP Server</span><br>needs, <span class="hero-accent">in one bot.</span></div>', unsafe_allow_html=True)
     st.markdown('<div class="hero-sub">Stop nukes and raids before they wreck your server. Built-in RP complaint portals, verification gates, modal polls, and instant role recovery.</div>', unsafe_allow_html=True)
     st.link_button("🐽 Add to Discord", INVITE_URL, use_container_width=True)
+    st.markdown('<div class="hero-stats"><span><b>1,480+</b> protected servers</span><span><b>640,000+</b> verified members</span><span>★ 4.9/5 rating</span></div>', unsafe_allow_html=True)
+with h_r:
     st.markdown(f"""
     <div class="telemetry-card">
         <div class="telemetry-head">
@@ -660,11 +688,12 @@ with h_l:
             </div>
         </div>
     </div>
+    <div class="guard-feed">
+        <div class="guard-row"><span>🛡️ <b>Anti-Nuke Engine</b></span><span>Armed • 2-Action Limit</span></div>
+        <div class="guard-row"><span>⚖️ <b>RP Complaint Desk</b></span><span>Private Channels Ready</span></div>
+        <div class="guard-row"><span>✅ <b>Role Verification</b></span><span>Instant Auto-Assign</span></div>
+    </div>
     """, unsafe_allow_html=True)
-    st.markdown('<div class="hero-stats"><span><b>1,480+</b> protected servers</span><span><b>640,000+</b> verified members</span><span>★ 4.9/5 rating</span></div>', unsafe_allow_html=True)
-with h_r:
-    if BANNER_PATH.exists():
-        st.image(str(BANNER_PATH), use_container_width=True)
 
 st.write("")
 tab_home, tab_cmds, tab_sug, tab_help = st.tabs(["🏠 Home", "⌨️ Slash Commands", "💡 Suggestions", "🆘 Help & Complaints"])
@@ -731,20 +760,42 @@ with tab_cmds:
         st.caption("3. Open Complaint Portal (Admin)")
         st.code("/setup-complaint", language="text")
 
-    st.markdown('<div class="sec-title">Discord Command Previews</div>', unsafe_allow_html=True)
+    st.markdown('<div class="sec-title">Live Discord Embed Previews</div>', unsafe_allow_html=True)
     c_img1, c_img2, c_img3 = st.columns(3)
     with c_img1:
-        st.markdown("<div class='docs-card'><div class='docs-title'>🛡️ Anti-Nuke Shield & Complaint Panel</div><p class='docs-desc'>Preview of <b>/save-server</b> shield and complaint reporting embed.</p></div>", unsafe_allow_html=True)
-        if CMD_SS_1.exists():
-            st.image(str(CMD_SS_1), use_container_width=True)
+        st.markdown("""
+        <div class='docs-card'>
+            <div class='docs-title'>🛡️ Anti-Nuke & Complaint Embed</div>
+            <div class='discord-embed'>
+                <div class='discord-embed-title'>🛡️ MARCO Anti-Nuke Active</div>
+                Server snapshot saved. Mass channel/role edits automatically strip offender roles and restore state.
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
     with c_img2:
-        st.markdown("<div class='docs-card'><div class='docs-title'>📋 Whitelist Slash Commands</div><p class='docs-desc'>Preview of <b>/whitelist</b>, <b>/whitelist-add</b>, and <b>/whitelist-remove</b>.</p></div>", unsafe_allow_html=True)
-        if CMD_SS_2.exists():
-            st.image(str(CMD_SS_2), use_container_width=True)
+        st.markdown("""
+        <div class='docs-card'>
+            <div class='docs-title'>📋 Whitelist Manager Embed</div>
+            <div class='discord-embed'>
+                <div class='discord-embed-title'>✅ Trusted Staff Whitelist</div>
+                • Owner: @Marco2009<br>
+                • Co-Lead: @AdminStaff<br>
+                Use /whitelist-add or /whitelist-remove.
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
     with c_img3:
-        st.markdown("<div class='docs-card'><div class='docs-title'>📘 In-Discord /help Guide</div><p class='docs-desc'>Preview of the live <b>/help</b> admin command guide embed.</p></div>", unsafe_allow_html=True)
-        if CMD_SS_3.exists():
-            st.image(str(CMD_SS_3), use_container_width=True)
+        st.markdown("""
+        <div class='docs-card'>
+            <div class='docs-title'>📘 In-Discord /help Embed</div>
+            <div class='discord-embed'>
+                <div class='discord-embed-title'>⌨️ MARCO Command Directory</div>
+                • /setup-verify — Gate Panel<br>
+                • /setup-complaint — Ticket Desk<br>
+                • /poll — Live Modal Voting
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
 
 with tab_sug:
     st.subheader("💡 Bot Feature Suggestions")
@@ -827,4 +878,31 @@ with tab_help:
         render_board(st.session_state.tickets, "Details", "Ticket")
 
 st.divider()
-st.markdown("<div style='text-align:center; color:rgb(156, 162, 180); font-size:0.9rem;'>© 2026 <b>MARCO | RP Checker</b> — Built By Gurmeet Singh Talwar</div>", unsafe_allow_html=True)
+ft_copy, ft_country, ft_theme, ft_clock = st.columns([2.6, 1.8, 1.8, 2.2])
+with ft_copy:
+    st.markdown("<div style='color:rgb(156, 162, 180); font-size:0.9rem; padding-top:6px;'>© 2026 <b>MARCO | RP Checker</b> — Built By Gurmeet Singh Talwar</div>", unsafe_allow_html=True)
+with ft_country:
+    chosen_country = st.selectbox(
+        "Select Country",
+        list(COUNTRY_ZONES.keys()),
+        index=list(COUNTRY_ZONES.keys()).index(st.session_state.selected_country) if st.session_state.selected_country in COUNTRY_ZONES else 0,
+        key="country_selector",
+        label_visibility="collapsed"
+    )
+    if chosen_country != st.session_state.selected_country:
+        st.session_state.selected_country = chosen_country
+        st.rerun()
+with ft_theme:
+    theme_keys = list(THEMES.keys())
+    chosen_theme = st.selectbox(
+        "Website Theme",
+        theme_keys,
+        index=theme_keys.index(st.session_state.selected_theme) if st.session_state.selected_theme in theme_keys else 1,
+        key="theme_selector",
+        label_visibility="collapsed"
+    )
+    if chosen_theme != st.session_state.selected_theme:
+        st.session_state.selected_theme = chosen_theme
+        st.rerun()
+with ft_clock:
+    st.markdown(f"<div class='clock-bar'>🕒 {html.escape(st.session_state.selected_country)}: {html.escape(get_country_clock(st.session_state.selected_country))}</div>", unsafe_allow_html=True)
