@@ -295,6 +295,9 @@ def apply_theme_css(theme_name: str) -> None:
             color: {t['text']};
             filter: {t['grayscale']};
         }}
+        .stApp .main .block-container {{
+            padding-bottom: 112px !important;
+        }}
         footer, header {{ visibility: hidden; }}
         @keyframes fadeSlideUp {{
             from {{ opacity: 0; transform: translateY(10px); }}
@@ -336,6 +339,10 @@ def apply_theme_css(theme_name: str) -> None:
         }}
         .hero-headline {{ font-size: 2.85rem; font-weight: 900; color: {t['text']}; line-height: 1.15; margin-bottom: 10px; animation: fadeSlideUp 0.3s ease-out; }}
         .hero-accent {{ color: {t['accent']}; }}
+        .hero-green {{
+            color: {t['pill_text']};
+            font-weight: 900;
+        }}
         .hero-pill {{
             background: {t['pill_bg']}; color: {t['pill_text']};
             border: 1px solid {t['pill_border']}; padding: 2px 12px; border-radius: 8px; font-weight: 800;
@@ -478,12 +485,20 @@ def apply_theme_css(theme_name: str) -> None:
             box-shadow: 0 8px 24px rgba(88, 101, 242, 0.58) !important;
         }}
         .stTabs [data-baseweb="tab-list"] {{
-            gap: 8px; justify-content: center; background-color: {t['tab_bg']};
-            padding: 8px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.09);
+            gap: 10px; justify-content: center; background-color: {t['tab_bg']};
+            padding: 8px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.08);
             flex-wrap: wrap;
         }}
-        .stTabs [data-baseweb="tab"] {{ height: 42px; border-radius: 8px; color: {t['muted']}; font-weight: 600; padding: 0 18px; }}
-        .stTabs [aria-selected="true"] {{ background: {t['tab_active']} !important; color: {t['tab_active_text']} !important; }}
+        .stTabs [data-baseweb="tab"] {{
+            height: 40px; border-radius: 8px; background: {t['accent_soft']};
+            color: {t['text']}; font-weight: 600; padding: 0 18px;
+            border-bottom: 2px solid transparent;
+        }}
+        .stTabs [aria-selected="true"] {{
+            background: {t['accent_soft']} !important;
+            color: {t['text']} !important;
+            border-bottom: 2px solid {t['accent']} !important;
+        }}
         @media (max-width: 768px) {{
             .brand-title {{ font-size: 1.45rem; }}
             .hero-headline {{ font-size: 1.95rem; }}
@@ -658,7 +673,7 @@ st.divider()
 
 h_l, h_r = st.columns([1.15, 1.15])
 with h_l:
-    st.markdown('<div class="hero-headline">Everything your <span class="hero-pill">RP Server</span><br>needs, <span class="hero-accent">in one bot.</span></div>', unsafe_allow_html=True)
+    st.markdown('<div class="hero-headline">Everything your <span class="hero-green">RP Server</span><br>needs, <span class="hero-accent">in one bot.</span></div>', unsafe_allow_html=True)
     st.markdown('<div class="hero-sub">Stop nukes and raids before they wreck your server. Built-in RP complaint portals, verification gates, modal polls, and instant role recovery.</div>', unsafe_allow_html=True)
     st.link_button("🐽 Add to Discord", INVITE_URL, use_container_width=True)
     st.markdown('<div class="hero-stats"><span><b>1,480+</b> protected servers</span><span><b>640,000+</b> verified members</span><span>★ 4.9/5 rating</span></div>', unsafe_allow_html=True)
